@@ -1,0 +1,48 @@
+package expo.modules.fetch;
+
+import com.facebook.common.util.UriUtil;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: ResponseSink.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0006H\u0000¢\u0006\u0002\b\u0010J\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\bR\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\n\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0014"}, d2 = {"Lexpo/modules/fetch/ResponseSink;", "", "<init>", "()V", "bodyQueue", "", "", "isFinalized", "", "value", "bodyUsed", "getBodyUsed", "()Z", "appendBufferBody", "", UriUtil.DATA_SCHEME, "appendBufferBody$expo_debug", "finalize", "Ljava/nio/ByteBuffer;", "directBuffer", "expo_debug"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final class ResponseSink {
+    private final List<byte[]> bodyQueue = new ArrayList();
+    private boolean bodyUsed;
+    private boolean isFinalized;
+
+    public final boolean getBodyUsed() {
+        return this.bodyUsed;
+    }
+
+    public final void appendBufferBody$expo_debug(byte[] data) {
+        Intrinsics.checkNotNullParameter(data, "data");
+        this.bodyUsed = true;
+        this.bodyQueue.add(data);
+    }
+
+    public final ByteBuffer finalize(boolean directBuffer) {
+        ByteBuffer byteBuffer;
+        int size = 0;
+        for (byte[] it : this.bodyQueue) {
+            size += it.length;
+        }
+        if (directBuffer) {
+            byteBuffer = ByteBuffer.allocateDirect(size);
+        } else {
+            byteBuffer = ByteBuffer.allocate(size);
+        }
+        for (byte[] byteArray : this.bodyQueue) {
+            byteBuffer.put(byteArray);
+        }
+        this.bodyQueue.clear();
+        this.bodyUsed = true;
+        this.isFinalized = true;
+        Intrinsics.checkNotNull(byteBuffer);
+        return byteBuffer;
+    }
+}

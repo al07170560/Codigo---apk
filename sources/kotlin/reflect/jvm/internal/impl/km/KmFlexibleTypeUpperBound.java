@@ -1,0 +1,55 @@
+package kotlin.reflect.jvm.internal.impl.km;
+
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: Nodes.kt */
+/* JADX INFO: loaded from: classes21.dex */
+public final class KmFlexibleTypeUpperBound {
+    public static final Companion Companion = new Companion(null);
+    private KmType type;
+    private String typeFlexibilityId;
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof KmFlexibleTypeUpperBound)) {
+            return false;
+        }
+        KmFlexibleTypeUpperBound kmFlexibleTypeUpperBound = (KmFlexibleTypeUpperBound) obj;
+        return Intrinsics.areEqual(this.type, kmFlexibleTypeUpperBound.type) && Intrinsics.areEqual(this.typeFlexibilityId, kmFlexibleTypeUpperBound.typeFlexibilityId);
+    }
+
+    public int hashCode() {
+        return (this.type.hashCode() * 31) + (this.typeFlexibilityId == null ? 0 : this.typeFlexibilityId.hashCode());
+    }
+
+    public String toString() {
+        return "KmFlexibleTypeUpperBound(type=" + this.type + ", typeFlexibilityId=" + this.typeFlexibilityId + ')';
+    }
+
+    public KmFlexibleTypeUpperBound(KmType type, String typeFlexibilityId) {
+        Intrinsics.checkNotNullParameter(type, "type");
+        this.type = type;
+        this.typeFlexibilityId = typeFlexibilityId;
+    }
+
+    public final KmType getType() {
+        return this.type;
+    }
+
+    public final String getTypeFlexibilityId() {
+        return this.typeFlexibilityId;
+    }
+
+    /* JADX INFO: compiled from: Nodes.kt */
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+    }
+}

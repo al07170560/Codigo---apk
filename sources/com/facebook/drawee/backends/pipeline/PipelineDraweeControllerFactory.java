@@ -1,0 +1,57 @@
+package com.facebook.drawee.backends.pipeline;
+
+import android.content.res.Resources;
+import com.facebook.cache.common.CacheKey;
+import com.facebook.common.internal.ImmutableList;
+import com.facebook.common.internal.Supplier;
+import com.facebook.drawee.components.DeferredReleaser;
+import com.facebook.imagepipeline.cache.MemoryCache;
+import com.facebook.imagepipeline.drawable.DrawableFactory;
+import com.facebook.imagepipeline.image.CloseableImage;
+import java.util.concurrent.Executor;
+import javax.annotation.Nullable;
+
+/* JADX INFO: loaded from: classes.dex */
+public class PipelineDraweeControllerFactory {
+
+    @Nullable
+    private DrawableFactory mAnimatedDrawableFactory;
+
+    @Nullable
+    private Supplier<Boolean> mDebugOverlayEnabledSupplier;
+    private DeferredReleaser mDeferredReleaser;
+
+    @Nullable
+    private ImmutableList<DrawableFactory> mDrawableFactories;
+
+    @Nullable
+    private MemoryCache<CacheKey, CloseableImage> mMemoryCache;
+    private Resources mResources;
+    private Executor mUiThreadExecutor;
+
+    @Nullable
+    private DrawableFactory mXmlDrawableFactory;
+
+    public void init(Resources resources, DeferredReleaser deferredReleaser, @Nullable DrawableFactory animatedDrawableFactory, @Nullable DrawableFactory xmlDrawableFactory, Executor uiThreadExecutor, MemoryCache<CacheKey, CloseableImage> memoryCache, @Nullable ImmutableList<DrawableFactory> drawableFactories, @Nullable Supplier<Boolean> debugOverlayEnabledSupplier) {
+        this.mResources = resources;
+        this.mDeferredReleaser = deferredReleaser;
+        this.mAnimatedDrawableFactory = animatedDrawableFactory;
+        this.mXmlDrawableFactory = xmlDrawableFactory;
+        this.mUiThreadExecutor = uiThreadExecutor;
+        this.mMemoryCache = memoryCache;
+        this.mDrawableFactories = drawableFactories;
+        this.mDebugOverlayEnabledSupplier = debugOverlayEnabledSupplier;
+    }
+
+    public PipelineDraweeController newController() {
+        PipelineDraweeController controller = internalCreateController(this.mResources, this.mDeferredReleaser, this.mAnimatedDrawableFactory, this.mXmlDrawableFactory, this.mUiThreadExecutor, this.mMemoryCache, this.mDrawableFactories);
+        if (this.mDebugOverlayEnabledSupplier != null) {
+            controller.setDrawDebugOverlay(this.mDebugOverlayEnabledSupplier.get().booleanValue());
+        }
+        return controller;
+    }
+
+    protected PipelineDraweeController internalCreateController(Resources resources, DeferredReleaser deferredReleaser, @Nullable DrawableFactory animatedDrawableFactory, @Nullable DrawableFactory xmlDrawableFactory, Executor uiThreadExecutor, @Nullable MemoryCache<CacheKey, CloseableImage> memoryCache, @Nullable ImmutableList<DrawableFactory> drawableFactories) {
+        return new PipelineDraweeController(resources, deferredReleaser, animatedDrawableFactory, xmlDrawableFactory, uiThreadExecutor, memoryCache, drawableFactories);
+    }
+}

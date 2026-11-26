@@ -1,0 +1,221 @@
+package com.facebook.react.uimanager.style;
+
+import android.content.Context;
+import com.facebook.react.bridge.ColorPropConverter;
+import com.facebook.react.bridge.JSApplicationCausedNativeException;
+import com.facebook.react.bridge.ReadableMap;
+import com.facebook.react.bridge.ReadableType;
+import com.facebook.react.uimanager.ViewProps;
+import kotlin.Metadata;
+import kotlin.jvm.JvmStatic;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: BoxShadow.kt */
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u001b\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 '2\u00020\u0001:\u0001'BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\n\b\u0003\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u0011J\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0014J\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0014J\u0010\u0010\u001f\u001a\u0004\u0018\u00010\nHÆ\u0003¢\u0006\u0002\u0010\u0018JR\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0003\u0010\u0005\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\nHÆ\u0001¢\u0006\u0002\u0010!J\u0013\u0010\"\u001a\u00020\n2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010$\u001a\u00020\u0006HÖ\u0001J\t\u0010%\u001a\u00020&HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0015\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b\u0010\u0010\u0011R\u0015\u0010\u0007\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0015\u001a\u0004\b\u0013\u0010\u0014R\u0015\u0010\b\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0015\u001a\u0004\b\u0016\u0010\u0014R\u0015\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018¨\u0006("}, d2 = {"Lcom/facebook/react/uimanager/style/BoxShadow;", "", "offsetX", "", "offsetY", "color", "", "blurRadius", "spreadDistance", "inset", "", "<init>", "(FFLjava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Boolean;)V", "getOffsetX", "()F", "getOffsetY", "getColor", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBlurRadius", "()Ljava/lang/Float;", "Ljava/lang/Float;", "getSpreadDistance", "getInset", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(FFLjava/lang/Integer;Ljava/lang/Float;Ljava/lang/Float;Ljava/lang/Boolean;)Lcom/facebook/react/uimanager/style/BoxShadow;", "equals", "other", "hashCode", "toString", "", "Companion", "ReactAndroid"}, k = 1, mv = {2, 2, 0}, xi = 48)
+public final /* data */ class BoxShadow {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private final Float blurRadius;
+    private final Integer color;
+    private final Boolean inset;
+    private final float offsetX;
+    private final float offsetY;
+    private final Float spreadDistance;
+
+    public static /* synthetic */ BoxShadow copy$default(BoxShadow boxShadow, float f, float f2, Integer num, Float f3, Float f4, Boolean bool, int i, Object obj) {
+        if ((i & 1) != 0) {
+            f = boxShadow.offsetX;
+        }
+        if ((i & 2) != 0) {
+            f2 = boxShadow.offsetY;
+        }
+        if ((i & 4) != 0) {
+            num = boxShadow.color;
+        }
+        if ((i & 8) != 0) {
+            f3 = boxShadow.blurRadius;
+        }
+        if ((i & 16) != 0) {
+            f4 = boxShadow.spreadDistance;
+        }
+        if ((i & 32) != 0) {
+            bool = boxShadow.inset;
+        }
+        Float f5 = f4;
+        Boolean bool2 = bool;
+        return boxShadow.copy(f, f2, num, f3, f5, bool2);
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final float getOffsetX() {
+        return this.offsetX;
+    }
+
+    /* JADX INFO: renamed from: component2, reason: from getter */
+    public final float getOffsetY() {
+        return this.offsetY;
+    }
+
+    /* JADX INFO: renamed from: component3, reason: from getter */
+    public final Integer getColor() {
+        return this.color;
+    }
+
+    /* JADX INFO: renamed from: component4, reason: from getter */
+    public final Float getBlurRadius() {
+        return this.blurRadius;
+    }
+
+    /* JADX INFO: renamed from: component5, reason: from getter */
+    public final Float getSpreadDistance() {
+        return this.spreadDistance;
+    }
+
+    /* JADX INFO: renamed from: component6, reason: from getter */
+    public final Boolean getInset() {
+        return this.inset;
+    }
+
+    public final BoxShadow copy(float offsetX, float offsetY, Integer color, Float blurRadius, Float spreadDistance, Boolean inset) {
+        return new BoxShadow(offsetX, offsetY, color, blurRadius, spreadDistance, inset);
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof BoxShadow)) {
+            return false;
+        }
+        BoxShadow boxShadow = (BoxShadow) other;
+        return Float.compare(this.offsetX, boxShadow.offsetX) == 0 && Float.compare(this.offsetY, boxShadow.offsetY) == 0 && Intrinsics.areEqual(this.color, boxShadow.color) && Intrinsics.areEqual((Object) this.blurRadius, (Object) boxShadow.blurRadius) && Intrinsics.areEqual((Object) this.spreadDistance, (Object) boxShadow.spreadDistance) && Intrinsics.areEqual(this.inset, boxShadow.inset);
+    }
+
+    public int hashCode() {
+        return (((((((((Float.hashCode(this.offsetX) * 31) + Float.hashCode(this.offsetY)) * 31) + (this.color == null ? 0 : this.color.hashCode())) * 31) + (this.blurRadius == null ? 0 : this.blurRadius.hashCode())) * 31) + (this.spreadDistance == null ? 0 : this.spreadDistance.hashCode())) * 31) + (this.inset != null ? this.inset.hashCode() : 0);
+    }
+
+    public String toString() {
+        return "BoxShadow(offsetX=" + this.offsetX + ", offsetY=" + this.offsetY + ", color=" + this.color + ", blurRadius=" + this.blurRadius + ", spreadDistance=" + this.spreadDistance + ", inset=" + this.inset + ")";
+    }
+
+    public BoxShadow(float offsetX, float offsetY, Integer color, Float blurRadius, Float spreadDistance, Boolean inset) {
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
+        this.color = color;
+        this.blurRadius = blurRadius;
+        this.spreadDistance = spreadDistance;
+        this.inset = inset;
+    }
+
+    public /* synthetic */ BoxShadow(float f, float f2, Integer num, Float f3, Float f4, Boolean bool, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(f, f2, (i & 4) != 0 ? null : num, (i & 8) != 0 ? null : f3, (i & 16) != 0 ? null : f4, (i & 32) != 0 ? null : bool);
+    }
+
+    public final float getOffsetX() {
+        return this.offsetX;
+    }
+
+    public final float getOffsetY() {
+        return this.offsetY;
+    }
+
+    public final Integer getColor() {
+        return this.color;
+    }
+
+    public final Float getBlurRadius() {
+        return this.blurRadius;
+    }
+
+    public final Float getSpreadDistance() {
+        return this.spreadDistance;
+    }
+
+    public final Boolean getInset() {
+        return this.inset;
+    }
+
+    /* JADX INFO: compiled from: BoxShadow.kt */
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, d2 = {"Lcom/facebook/react/uimanager/style/BoxShadow$Companion;", "", "<init>", "()V", "parse", "Lcom/facebook/react/uimanager/style/BoxShadow;", ViewProps.BOX_SHADOW, "Lcom/facebook/react/bridge/ReadableMap;", "context", "Landroid/content/Context;", "ReactAndroid"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    public static final class Companion {
+
+        /* JADX INFO: compiled from: BoxShadow.kt */
+        @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
+        public static final /* synthetic */ class WhenMappings {
+            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+            static {
+                int[] iArr = new int[ReadableType.values().length];
+                try {
+                    iArr[ReadableType.Number.ordinal()] = 1;
+                } catch (NoSuchFieldError e) {
+                }
+                try {
+                    iArr[ReadableType.Map.ordinal()] = 2;
+                } catch (NoSuchFieldError e2) {
+                }
+                $EnumSwitchMapping$0 = iArr;
+            }
+        }
+
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        @JvmStatic
+        public final BoxShadow parse(ReadableMap boxShadow, Context context) {
+            Integer color;
+            Float blurRadius;
+            Float spreadDistance;
+            Intrinsics.checkNotNullParameter(context, "context");
+            Boolean boolValueOf = null;
+            if (boxShadow == null || !boxShadow.hasKey("offsetX") || !boxShadow.hasKey("offsetY")) {
+                return null;
+            }
+            float offsetX = (float) boxShadow.getDouble("offsetX");
+            float offsetY = (float) boxShadow.getDouble("offsetY");
+            if (boxShadow.hasKey("color")) {
+                ReadableType type = boxShadow.getType("color");
+                switch (WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) {
+                    case 1:
+                        color = Integer.valueOf(boxShadow.getInt("color"));
+                        break;
+                    case 2:
+                        color = ColorPropConverter.getColor(boxShadow.getMap("color"), context);
+                        break;
+                    default:
+                        throw new JSApplicationCausedNativeException("Unsupported color type " + type);
+                }
+            } else {
+                color = null;
+            }
+            if (!boxShadow.hasKey("blurRadius")) {
+                blurRadius = null;
+            } else {
+                blurRadius = Float.valueOf((float) boxShadow.getDouble("blurRadius"));
+            }
+            if (boxShadow.hasKey("spreadDistance")) {
+                spreadDistance = Float.valueOf((float) boxShadow.getDouble("spreadDistance"));
+            } else {
+                spreadDistance = null;
+            }
+            if (boxShadow.hasKey("inset")) {
+                boolValueOf = Boolean.valueOf(boxShadow.getBoolean("inset"));
+            }
+            Boolean inset = boolValueOf;
+            return new BoxShadow(offsetX, offsetY, color, blurRadius, spreadDistance, inset);
+        }
+    }
+
+    @JvmStatic
+    public static final BoxShadow parse(ReadableMap boxShadow, Context context) {
+        return INSTANCE.parse(boxShadow, context);
+    }
+}
