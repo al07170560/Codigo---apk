@@ -1,0 +1,25 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.p8
+*.key
+*.pem
+*.apk
+*.aab
+*.idsig
+*.dex
+
+/android
+/ios
+
+# Supabase CLI: estado local y credenciales de enlace
+supabase/.temp/
+.supabase/
