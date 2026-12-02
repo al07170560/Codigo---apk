@@ -73,16 +73,18 @@ npx eas-cli@latest build:download
   con Expo Go ni con otro celular. Si quieres los mismos datos, crea otra vez
   la cuenta dueña y vuelve a cargar el inventario; no hay servidor conectado
   todavía (ver `README.md`, sección "Roadmap").
-- El nombre que aparece en el launcher es `mi-primera-app`, según `app.json`.
-- El paquete Android es `com.anonymous.miprimeraapp`. Mantenerlo evita crear
-  una identidad distinta a la del proyecto actual.
+- El nombre que aparece en el launcher es `BoltStock Industrial`, según `app.json`.
+- El paquete Android es `com.al07170560.boltstockindustrial`. Se eligió una
+  identidad propia para poder instalar esta versión junto a cualquier APK
+  anterior que usara el paquete genérico `com.anonymous.miprimeraapp` sin
+  borrar los datos de esa instalación previa.
 
 ## 4. Rebuilds y versionado
 
-`app.json` tiene `"version": "1.0.0"` y `eas.json` usa
+`app.json` tiene `"version": "1.0.1"` y `eas.json` usa
 `"appVersionSource": "local"`. Para una segunda entrega:
 
-1. Sube la versión en `app.json` (por ejemplo `1.0.1`).
+1. Sube la versión en `app.json` (por ejemplo `1.0.2`).
 2. Repite el comando de build con `--profile preview`.
 3. Descarga el nuevo APK e instálalo encima; la firma será la misma.
 

@@ -31,7 +31,7 @@ npx eas-cli@latest build --platform android --profile preview
 La guía completa, incluida la descarga, instalación y diferencias esperadas,
 está en [`docs/build/GENERAR_APK.md`](./docs/build/GENERAR_APK.md).
 
-Las versiones están fijas en `package.json`/`package-lock.json`: Expo ~58.1, React 19.3 y React Native 0.88. `app.json` declara el paquete `com.anonymous.miprimeraapp`.
+Las versiones están fijas en `package.json`/`package-lock.json`: Expo ~58.1, React 19.3 y React Native 0.88. `app.json` declara el paquete `com.al07170560.boltstockindustrial` y el nombre visible `BoltStock Industrial`.
 
 ## Estructura del proyecto
 
