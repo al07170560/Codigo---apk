@@ -17,6 +17,20 @@ Pruebas de persistencia: ejecuta `npm test` y `python src\database\verify_databa
 3. `android/` e `ios/` **no se versionan**: son generados por Expo (Continuous Native Generation). Si no existen o quieres regenerarlos desde `app.json`, ejecuta `npx expo prebuild --clean`. No los edites a mano; configura el comportamiento nativo en `app.json` y sus plugins.
 4. Para Android Studio, configura un JDK 17 o posterior y un Android SDK compatible, abre `android/` (después de generarlo) y sincroniza Gradle.
 
+### APK descargable (EAS Build)
+
+Para generar un APK instalable sin Android Studio, con el mismo código que se
+prueba en Expo Go:
+
+```bash
+npm install
+npx eas-cli@latest login
+npx eas-cli@latest build --platform android --profile preview
+```
+
+La guía completa, incluida la descarga, instalación y diferencias esperadas,
+está en [`docs/build/GENERAR_APK.md`](./docs/build/GENERAR_APK.md).
+
 Las versiones están fijas en `package.json`/`package-lock.json`: Expo ~58.1, React 19.3 y React Native 0.88. `app.json` declara el paquete `com.anonymous.miprimeraapp`.
 
 ## Estructura del proyecto

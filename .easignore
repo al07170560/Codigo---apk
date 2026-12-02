@@ -1,0 +1,29 @@
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+.env
+.env.*
+!.env.example
+
+# Evidencia y documentación: no son necesarias para compilar la app.
+resources/
+sources/
+docs/
+scripts/
+supabase/
+*.md
+**/*.test.js
+
+# Artefactos y firmas locales: EAS gestiona las suyas.
+*.jks
+*.keystore
+*.p12
+*.p8
+*.key
+*.pem
+*.apk
+*.aab
+*.idsig
