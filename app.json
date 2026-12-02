@@ -25,6 +25,12 @@
       "expo-status-bar",
       "expo-sqlite",
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "fbc31755-78dc-406a-a43f-0cf83fd49a42"
+      }
+    },
+    "owner": "gothorquid"
   }
 }
